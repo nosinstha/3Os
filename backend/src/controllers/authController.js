@@ -12,7 +12,6 @@ import {
   createUser,
   findByEmail,
   findByUsername,
-  findById,
 } from "../models/userModel.js";
 
 export async function register(req, res) {
@@ -61,27 +60,6 @@ export function logout(req, res) {
   res.json({ message: "Logged out" });
 }
 
-export async function requireAuth(req, res, next) {
-  try {
-    const token = req.cookies[COOKIE_NAME];
-    if (!token) throw new AppError("Not authenticated", 401);
-
-    let payload;
-    try {
-      payload = verifyToken(token);
-    } catch {
-      throw new AppError("Invalid or expired token", 401);
-    }
-
-    const user = await findById(payload.id);
-    if (!user) throw new AppError("User no longer exists", 401);
-
-    req.user = user;
-    next();
-  } catch (err) {
-    next(err);
-  }
-}
 
 export function me(req, res) {
   res.json({ user: req.user });

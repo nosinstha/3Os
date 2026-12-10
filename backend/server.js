@@ -7,6 +7,7 @@ import { initDb } from "./src/config/initDb.js";
 
 import cookieParser from "cookie-parser";
 import authRoutes from "./src/routes/authRoutes.js"
+import { protect } from "./src/middleware/authMiddleware.js";
 
 const app = express();
 const PORT = 5000;
@@ -39,6 +40,7 @@ app.get("/api/about", (req, res) => {
 
 app.use(notFound);
 app.use(errorHandler);
+//app.use("/api/students", protect, studentsRoutes);
 
 // app.listen(PORT, () => {
 //   console.log(`Server started on ${PORT}`);

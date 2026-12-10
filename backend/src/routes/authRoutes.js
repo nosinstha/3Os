@@ -4,8 +4,8 @@ import {
   login,
   logout,
   me,
-  requireAuth,
 } from "../controllers/authController.js";
+import {protect} from "../middleware/authMiddleware.js"
 
 const router = Router();
 
@@ -15,6 +15,6 @@ const wrap = (fn) => (req, res, next) =>
 router.post("/register", wrap(register));
 router.post("/login", wrap(login));
 router.post("/logout", logout);
-router.get("/me", requireAuth, me);
+router.get("/me", protect , me);
 
 export default router;

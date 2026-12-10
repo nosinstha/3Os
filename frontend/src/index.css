@@ -1,0 +1,18 @@
+@import url("https://fonts.googleapis.com/css2?family=Almendra:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Almendra", Georgia, serif;
+
+  --color-brand-50: #f4f2fd;
+  --color-brand-100: #ebe7fb;
+  --color-brand-500: #8450e8;
+  --color-brand-600: #6d2fdc;
+  --color-brand-700: #5b21b6;
+  --color-brand-900: #2e1065;
+}
+
+html {
+  scroll-behavior: smooth;
+}

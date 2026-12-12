@@ -1,21 +1,20 @@
 import express from "express";
+import cookieParser from "cookie-parser";
+import cors from "cors";
 import { logger } from "./src/middleware/logger.js";
 import { notFound } from "./src/middleware/notFound.js";
 import { errorHandler } from "./src/middleware/errorHandler.js";
-import { ensureDatabase, testConnection } from "./src/config/db.js";
 import { initDb } from "./src/config/initDb.js";
-
-import cookieParser from "cookie-parser";
-import authRoutes from "./src/routes/authRoutes.js"
-import { protect } from "./src/middleware/authMiddleware.js";
+import authRoutes from "./src/routes/authRoutes.js";
 
 const app = express();
 const PORT = 5000;
+const app_origin = "http://localhost:5173";
 
-app.use(express.json());
+app.use(cors({ origin: app_origin, credentials: true }));
+app.use(express.json({ limit: "1mb" }));
 app.use(cookieParser());
 app.use(logger);
-
 
 app.get("/", (req, res) => {
   res.send("backend says hello");
@@ -30,7 +29,6 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 
-
 app.get("/api/about", (req, res) => {
   res.json({
     project: "class",
@@ -40,19 +38,14 @@ app.get("/api/about", (req, res) => {
 
 app.use(notFound);
 app.use(errorHandler);
-//app.use("/api/students", protect, studentsRoutes);
 
-// app.listen(PORT, () => {
-//   console.log(`Server started on ${PORT}`);
-// });
-
-async function start(){
-  try{
+async function start() {
+  try {
     await initDb();
     app.listen(PORT, () => {
       console.log(`Server running on ${PORT}`);
     });
-  }catch(error){
+  } catch (error) {
     console.error("Could not start the server", error.message);
   }
 }

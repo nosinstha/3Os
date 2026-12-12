@@ -1,16 +1,16 @@
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function validateRegister(body) {
-  const { username, email, password } = body ?? {};
+  const { name, email, password } = body ?? {};
   if (
-    typeof username !== "string" ||
+    typeof name !== "string" ||
     typeof email !== "string" ||
     typeof password !== "string"
   ) {
-    return "Username, email and password are required";
+    return "Full name, email and password are required";
   }
-  if (!/^[A-Za-z0-9_]{3,20}$/.test(username.trim())) {
-    return "Username must be 3-20 characters: letters, numbers, underscores";
+  if (name.trim().length < 2 || name.trim().length > 100) {
+    return "Full name must be 2-100 characters";
   }
   if (!EMAIL_REGEX.test(email.trim())) return "Invalid email address";
   if (password.length < 8) return "Password must be at least 8 characters";

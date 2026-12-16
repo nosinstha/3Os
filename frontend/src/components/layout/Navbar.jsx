@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
-import { LogOut, User } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { BookOpen, Gamepad2, LogOut, User } from "lucide-react";
 import Container from "./Container";
 import Button from "../ui/Button";
 import { useAuth } from "../../hooks/useAuth";
@@ -11,10 +11,15 @@ const guestLinks = [
   { label: "Game rules", href: "/#rules" },
 ];
 
-const memberLinks = [
+const playerLinks = [
   { label: "Play", to: "/play" },
   { label: "Friends", to: "/friends" },
   { label: "Profile", to: "/dashboard" },
+];
+
+const adminLinks = [
+  { label: "Word Bank", to: "/admin/words", icon: BookOpen },
+  { label: "Game Rooms", to: "/admin/rooms", icon: Gamepad2 },
 ];
 
 const PRESET_EMOJI = {
@@ -54,26 +59,93 @@ function NavAvatar({ user }) {
   );
 }
 
-function pillClass({ isActive }) {
-  return `rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
-    isActive
-      ? "bg-brand-700 text-white"
-      : "text-slate-700 hover:bg-slate-100 hover:text-brand-700"
-  }`;
+function isLinkActive(link, pathname) {
+  if (link.to === "/play") {
+    return (
+      pathname.startsWith("/play") ||
+      pathname.startsWith("/room") ||
+      pathname.startsWith("/join")
+    );
+  }
+  return pathname.startsWith(link.to);
 }
 
-function mobilePillClass({ isActive }) {
-  return `rounded-lg px-3 py-3 text-base font-semibold ${
-    isActive
-      ? "bg-brand-700 text-white"
-      : "text-slate-700 hover:bg-slate-100"
-  }`;
+function AdminHeader({ user, pathname, onLogout }) {
+  return (
+    <header className="sticky top-0 z-20 bg-white">
+      <div className="border-b border-slate-200">
+        <Container className="flex h-16 items-center justify-between">
+          <Link to="/admin/rooms" className="flex items-center gap-3">
+            <span className="text-xl font-bold text-brand-700">3Os</span>
+            <span className="hidden text-sm font-bold text-slate-900 sm:block">
+              — Odd One Out
+            </span>
+            <span className="rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-[10px] font-bold tracking-wide text-brand-700">
+              ADMIN PANEL
+            </span>
+          </Link>
+
+          <div className="flex items-center gap-3">
+            <div className="text-right leading-tight">
+              <p className="text-sm font-bold text-slate-900">
+                {user.full_name}
+              </p>
+              <p className="text-xs text-slate-500">Super User</p>
+            </div>
+            <Link
+              to="/admin/rooms"
+              aria-label="Home"
+              title={user.full_name}
+            >
+              <NavAvatar user={user} />
+            </Link>
+          </div>
+        </Container>
+      </div>
+
+      <div className="border-b border-slate-200 bg-slate-50">
+        <Container className="flex h-14 items-center gap-2 overflow-x-auto">
+          {adminLinks.map((link) => {
+            const Icon = link.icon;
+            const active = isLinkActive(link, pathname);
+
+            return (
+              <Button
+                key={link.to}
+                as={Link}
+                to={link.to}
+                size="sm"
+                variant={active ? "primary" : "ghost"}
+                aria-current={active ? "page" : undefined}
+                className="whitespace-nowrap"
+              >
+                <Icon className="h-4 w-4" />
+                {link.label}
+              </Button>
+            );
+          })}
+
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            onClick={onLogout}
+            className="ml-auto whitespace-nowrap"
+          >
+            <LogOut className="h-4 w-4" />
+            Logout
+          </Button>
+        </Container>
+      </div>
+    </header>
+  );
 }
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   function closeMenu() {
     setOpen(false);
@@ -85,27 +157,48 @@ export default function Navbar() {
     navigate("/");
   }
 
+  if (user?.role === "admin") {
+    return (
+      <AdminHeader user={user} pathname={pathname} onLogout={handleLogout} />
+    );
+  }
+
+  const homePath = user ? "/play" : "/";
+
+  function pillClass(link) {
+    return `rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
+      isLinkActive(link, pathname)
+        ? "bg-brand-700 text-white"
+        : "text-slate-700 hover:bg-slate-100 hover:text-brand-700"
+    }`;
+  }
+
+  function mobilePillClass(link) {
+    return `rounded-lg px-3 py-3 text-base font-semibold ${
+      isLinkActive(link, pathname)
+        ? "bg-brand-700 text-white"
+        : "text-slate-700 hover:bg-slate-100"
+    }`;
+  }
+
   return (
     <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
       <Container className="relative flex h-16 items-center justify-between">
-        <Link
-          to={user ? "/dashboard" : "/"}
-          className="flex items-center gap-3"
-        >
+        <Link to={homePath} className="flex items-center gap-3">
           <span className="text-xl font-bold text-brand-700">3Os</span>
           {user && (
             <span className="hidden text-sm font-bold text-slate-900 sm:block">
-              3Os — Odd One Out
+              — Odd One Out
             </span>
           )}
         </Link>
 
         {user ? (
           <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-2 md:flex">
-            {memberLinks.map((link) => (
-              <NavLink key={link.to} to={link.to} className={pillClass}>
+            {playerLinks.map((link) => (
+              <Link key={link.to} to={link.to} className={pillClass(link)}>
                 {link.label}
-              </NavLink>
+              </Link>
             ))}
           </nav>
         ) : (
@@ -134,11 +227,7 @@ export default function Navbar() {
               >
                 <LogOut className="h-5 w-5" />
               </button>
-              <Link
-                to="/dashboard"
-                aria-label="Open profile"
-                title={user.full_name}
-              >
+              <Link to={homePath} aria-label="Home" title={user.full_name}>
                 <NavAvatar user={user} />
               </Link>
             </>
@@ -175,15 +264,15 @@ export default function Navbar() {
                     {user.full_name}
                   </p>
                 </div>
-                {memberLinks.map((link) => (
-                  <NavLink
+                {playerLinks.map((link) => (
+                  <Link
                     key={link.to}
                     to={link.to}
                     onClick={closeMenu}
-                    className={mobilePillClass}
+                    className={mobilePillClass(link)}
                   >
                     {link.label}
-                  </NavLink>
+                  </Link>
                 ))}
                 <div className="mt-2 flex flex-col gap-2">
                   <Button onClick={handleLogout}>Log out</Button>

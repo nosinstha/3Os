@@ -44,8 +44,13 @@ export default function Hero() {
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
             {user ? (
-              <Button as={Link} to="/dashboard" className="sm:min-w-44">
-                <LayoutDashboard className="mr-2 h-4 w-4" /> Go to Dashboard
+              <Button
+                as={Link}
+                to={user.role === "admin" ? "/admin/rooms" : "/play"}
+                className="sm:min-w-44"
+              >
+              <LayoutDashboard className="mr-2 h-4 w-4" />
+              {user.role === "admin" ? "Go to Game Rooms" : "Go to Play"}
               </Button>
             ) : (
               <>

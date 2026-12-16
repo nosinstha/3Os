@@ -1,16 +1,21 @@
-import Home from "./pages/Home";
+import { useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
 import Layout from "./components/layout/Layout";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-//Here now we use routing properly.
-//uing Routes and Route from "react-router-dom"
-import { useEffect } from "react";
-import { api } from "./api/client";
-import ProtectedRoute from "./routes/ProtectedRoute";
+import ForgotPassword from "./pages/ForgotPassword";
+import VerifyEmail from "./pages/VerifyEmail";
 import Dashboard from "./pages/Dashboard";
+import Play from "./pages/Play";
+import Lobby from "./pages/Lobby";
+import JoinRoom from "./pages/JoinRoom";
+import AdminRooms from "./pages/AdminRooms";
+import ProtectedRoute from "./routes/ProtectedRoute";
 import GuestRoute from "./routes/GuestRoute";
+import RoleRoute from "./routes/RoleRoute";
+import { api } from "./api/client";
 
 export default function App() {
   useEffect(() => {
@@ -20,9 +25,11 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        {/* Yo jun path xa naam Home vako yo sable herna pauxa so yesma kunaii kisim ko protection chahidaina */}
         <Route path="/" element={<Home />} />
-        {/* Login ra register guest haru ko lagi ho athawa possible users ko lagi, athawa yesto user jasko token invalid vako xa */}
+
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/verify-email" element={<VerifyEmail />} />
+
         <Route element={<GuestRoute />}>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
@@ -30,6 +37,17 @@ export default function App() {
 
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
+
+          <Route element={<RoleRoute role="player" />}>
+            <Route path="/play" element={<Play />} />
+            <Route path="/join/:code" element={<JoinRoom />} />
+            <Route path="/room/:code" element={<Lobby />} />
+          </Route>
+
+          <Route element={<RoleRoute role="admin" />}>
+            <Route path="/admin/rooms" element={<AdminRooms />} />
+            <Route path="/admin/rooms/:code" element={<Lobby />} />
+          </Route>
         </Route>
 
         <Route path="*" element={<NotFound />} />

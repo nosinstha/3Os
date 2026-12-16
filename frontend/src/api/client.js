@@ -19,12 +19,13 @@ export async function api(path, { method = "GET", body } = {}) {
   try {
     data = await response.json();
   } catch {
-    // Response is not valid JSON
+    data = undefined;
   }
 
   if (!response.ok) {
     const error = new Error(data?.message || "Something went wrong");
     error.status = response.status;
+    error.code = data?.code;
     throw error;
   }
 

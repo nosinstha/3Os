@@ -1,5 +1,12 @@
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+export function validatePassword(password) {
+  if (typeof password !== "string") return "Password is required";
+  if (password.length < 8) return "Password must be at least 8 characters";
+  if (password.length > 72) return "Password must be at most 72 characters";
+  return null;
+}
+
 export function validateRegister(body) {
   const { name, email, password } = body ?? {};
   if (
@@ -13,9 +20,7 @@ export function validateRegister(body) {
     return "Full name must be 2-100 characters";
   }
   if (!EMAIL_REGEX.test(email.trim())) return "Invalid email address";
-  if (password.length < 8) return "Password must be at least 8 characters";
-  if (password.length > 72) return "Password must be at most 72 characters";
-  return null;
+  return validatePassword(password);
 }
 
 export function validateLogin(body) {

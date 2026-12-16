@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthCard from "../components/auth/AuthCard";
+import GoogleButton from "../components/auth/GoogleButton";
 import Alert from "../components/ui/Alert";
 import Input from "../components/ui/Input";
 import PasswordInput from "../components/ui/PasswordInput";
 import Button from "../components/ui/Button";
 import { useAuth } from "../hooks/useAuth";
 import { validateRegister } from "../utils/validators";
+
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
@@ -19,9 +21,11 @@ export default function Register() {
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
+
   async function handleSubmit(e) {
     e.preventDefault();
     setServerError("");
@@ -42,6 +46,7 @@ export default function Register() {
       setSubmitting(false);
     }
   }
+
   return (
     <AuthCard
       title="Create your account"
@@ -100,6 +105,7 @@ export default function Register() {
           {submitting ? "Creating account..." : "Create account"}
         </Button>
       </form>
+      <GoogleButton onError={setServerError} />
     </AuthCard>
   );
 }

@@ -24,12 +24,8 @@ import {
   findByGoogleId,
   markEmailVerified,
   updatePassword,
-  updateFullName,
-  updateAvatar as saveAvatar,
 } from "../models/userModel.js";
 
-const PRESET_AVATARS = ["preset:fox", "preset:sleuth", "preset:panda"];
-const MAX_AVATAR_LENGTH = 700000;
 const VERIFY_TTL_MINUTES = 30;
 const RESET_TTL_MINUTES = 15;
 const CODE_REGEX = /^\d{6}$/;
@@ -252,31 +248,4 @@ export async function googleLogin(req, res) {
 
   res.cookie(COOKIE_NAME, signToken(user.id), cookieOptions);
   res.json({ message: "Logged in successfully", user: publicUser(user) });
-}
-
-export async function updateProfile(req, res) {
-  const name = typeof req.body?.name === "string" ? req.body.name.trim() : "";
-  if (name.length < 2 || name.length > 100) {
-    throw new AppError("Full name must be 2-100 characters", 400);
-  }
-  const user = await updateFullName(req.userId, name);
-  res.json({ message: "Profile updated", user });
-}
-
-export async function updateAvatar(req, res) {
-  const avatar = req.body?.avatar;
-
-  if (avatar !== null) {
-    const isPreset = PRESET_AVATARS.includes(avatar);
-    const isImage =
-      typeof avatar === "string" &&
-      /^data:image\/(jpeg|png);base64,/.test(avatar) &&
-      avatar.length <= MAX_AVATAR_LENGTH;
-    if (!isPreset && !isImage) {
-      throw new AppError("Invalid photo", 400);
-    }
-  }
-
-  const user = await saveAvatar(req.userId, avatar);
-  res.json({ message: "Photo updated", user });
 }

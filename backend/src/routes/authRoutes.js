@@ -5,8 +5,6 @@ import {
   login,
   logout,
   me,
-  updateProfile,
-  updateAvatar,
   verifyEmail,
   resendVerification,
   forgotPassword,
@@ -42,7 +40,5 @@ router.post("/resend-verification", emailLimiter, wrap(resendVerification));
 router.post("/forgot-password", emailLimiter, wrap(forgotPassword));
 router.post("/reset-password", codeLimiter, wrap(resetPassword));
 router.get("/me", protect, wrap(me));
-router.patch("/profile", protect, wrap(updateProfile));
-router.patch("/avatar", protect, wrap(updateAvatar));
 
 export default router;

@@ -19,6 +19,7 @@ const chips = [
 
 export default function Hero() {
   const { user } = useAuth();
+  const isAdmin = user?.role === "admin";
 
   return (
     <section id="home" className="scroll-mt-16 py-10 sm:py-14">
@@ -31,7 +32,6 @@ export default function Hero() {
 
           <h1 className="mt-8 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
             <span className="font-display">Welcome to 3Os —</span>
-
             <span className="mx-auto mt-2 block max-w-3xl text-lg font-extrabold text-brand-600 sm:text-2xl lg:text-4xl">
               Catch the Imposter, Be the Brilliant Detective of the Day.
             </span>
@@ -46,16 +46,16 @@ export default function Hero() {
             {user ? (
               <Button
                 as={Link}
-                to={user.role === "admin" ? "/admin/rooms" : "/play"}
+                to={isAdmin ? "/admin/rooms" : "/play"}
                 className="sm:min-w-44"
               >
-              <LayoutDashboard className="mr-2 h-4 w-4" />
-              {user.role === "admin" ? "Go to Game Rooms" : "Go to Play"}
+                <LayoutDashboard className="h-4 w-4" />
+                {isAdmin ? "Go to Game Rooms" : "Go to Play"}
               </Button>
             ) : (
               <>
                 <Button as={Link} to="/register" className="sm:min-w-44">
-                  <UserPlus className="mr-2 h-4 w-4" /> Sign Up
+                  <UserPlus className="h-4 w-4" /> Sign Up
                 </Button>
                 <Button
                   as={Link}
@@ -63,7 +63,7 @@ export default function Hero() {
                   variant="outline"
                   className="sm:min-w-44"
                 >
-                  <LogIn className="mr-2 h-4 w-4" /> Log In
+                  <LogIn className="h-4 w-4" /> Log In
                 </Button>
               </>
             )}

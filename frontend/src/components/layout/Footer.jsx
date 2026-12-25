@@ -16,7 +16,7 @@ export default function Footer() {
       <Container className="flex flex-col items-center gap-3 text-center text-sm text-slate-600 sm:flex-row sm:justify-between sm:text-left">
         <div>
           <p className="font-semibold text-slate-900">
-            3Os – Odd One Out
+            3Os Odd One Out
           </p>
 
           <p className="mt-1 text-xs text-slate-500">

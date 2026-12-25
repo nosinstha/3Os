@@ -1,9 +1,13 @@
-@import url("https://fonts.googleapis.com/css2?family=Almendra:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Almendra", Georgia, serif;
+  --font-sans: "Open Sans", Arial, sans-serif;
+  --font-display: "Open Sans", Arial, sans-serif;
+  --font-hero: "Open Sans", Arial, sans-serif;
+  --font-ui: "Open Sans", Arial, sans-serif;
 
   --color-brand-50: #f4f2fd;
   --color-brand-100: #ebe7fb;
@@ -15,4 +19,348 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Open Sans", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Open Sans", Arial, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* Typography consistency */
+.font-display,
+.font-hero,
+.font-ui,
+.font-sans {
+  font-family: "Open Sans", Arial, sans-serif;
+}
+
+/* dark mode */
+.dark .home-page,
+.dark header,
+.dark footer,
+.dark header .bg-white,
+.dark header .bg-slate-50 {
+  background-color: #000000;
+  border-color: #1f1f23;
+}
+
+.dark .home-page {
+  background-image:
+    radial-gradient(circle at 10% 15%, rgb(88 28 135 / 0.18), transparent 40%),
+    radial-gradient(circle at 90% 65%, rgb(88 28 135 / 0.14), transparent 45%);
+}
+
+.dark .home-page .veil {
+  background-color: #000000;
+}
+
+.dark :is(.home-page, header, footer) :is(.text-slate-900, .text-brand-700, .text-brand-600) {
+  color: #ffffff;
+}
+
+.dark :is(.home-page, header, footer) :is(.text-slate-700, .text-slate-600, .text-slate-500) {
+  color: #cbd5e1;
+}
+
+.dark :is(.home-page, header) :is(.bg-brand-600, .bg-brand-700) {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.dark :is(.home-page, header) .hover\:bg-brand-700:hover {
+  background-color: #e2e8f0;
+}
+
+.dark :is(.home-page, header) :is(.border-brand-600, .border-brand-100):not(.orb) {
+  border-color: rgb(255 255 255 / 0.4);
+}
+
+.dark :is(.home-page, header) .bg-brand-50,
+.dark :is(.home-page, header) :is(.hover\:bg-brand-50, .hover\:bg-slate-100):hover {
+  background-color: rgb(255 255 255 / 0.1);
+}
+
+.dark .home-page :is(.bg-brand-900, .bg-linear-to-b) {
+  background-color: rgb(255 255 255 / 0.12);
+  background-image: none;
+  border-color: rgb(255 255 255 / 0.25);
+  box-shadow: none;
+}
+
+.dark .home-page .text-brand-100 {
+  color: #ffffff;
+}
+
+.dark .home-page .bg-brand-100 {
+  background-color: rgb(255 255 255 / 0.15);
+}
+
+.dark .home-page .bg-linear-to-r {
+  background-color: #ffffff;
+  background-image: none;
+}
+
+.home-plain {
+  background-color: #ffffff;
+}
+
+.dark .home-plain {
+  background-color: #000000;
+}
+
+/* Header */
+header :is(a, button) {
+  transition: color 0.2s, background-color 0.2s;
+}
+
+header a[href][aria-current],
+header nav a[href]:hover {
+  color: #6d2fdc;
+}
+
+.dark header a[href][aria-current],
+.dark header nav a[href]:hover {
+  color: #a78bfa;
+}
+
+.dark header :is(a, button)[class]:not(nav a):not([href="/"]):not(.menu-item):hover {
+  background-color: #6d2fdc;
+  color: #ffffff;
+}
+
+header a[href][aria-current="page"],
+.dark header a[href][aria-current="page"] {
+  background-color: #6d2fdc;
+  color: #ffffff;
+}
+
+.dark footer .bg-brand-50 {
+  background-color: #6d2fdc;
+  color: #ffffff;
+}
+
+/* Dark Mode App Pages */
+.dark {
+  color-scheme: dark;
+}
+
+.dark body,
+.dark #root > div {
+  background-color: #000000;
+  color: #f1f5f9;
+}
+
+.dark main:not(:has(.home-page)) {
+  background-color: #000000;
+
+  /* cards and panels */
+  .bg-white { background-color: #0f0f13; }
+  .bg-slate-50 { background-color: #17171d; }
+  .bg-slate-100, .bg-slate-200 { background-color: #26262e; }
+  .bg-brand-50, .bg-brand-100 { background-color: #1e1538; }
+  .bg-slate-900 { background-color: #6d2fdc; }
+
+  /* text */
+  .text-slate-900, .text-slate-800 { color: #f8fafc; }
+  .text-slate-700, .text-slate-600 { color: #cbd5e1; }
+  .text-slate-500, .text-slate-400 { color: #94a3b8; }
+  .text-brand-600, .text-brand-700 { color: #c4b5fd; }
+
+  /* borders */
+  .border-slate-100, .border-slate-200, .border-slate-300 { border-color: #2e2e38; }
+  .border-brand-100 { border-color: #3b2a66; }
+  .border-emerald-200 { border-color: #14513b; }
+  .border-red-200 { border-color: #5c1d22; }
+  .ring-amber-200 { --tw-ring-color: #5a4310; }
+  .divide-slate-200 > :not(:last-child) { border-color: #24242c; }
+
+  /* status colors */
+  .bg-amber-50 { background-color: #2b1d05; }
+  .bg-amber-100 { background-color: #3a2a0a; }
+  .bg-emerald-50 { background-color: #06261b; }
+  .bg-emerald-100 { background-color: #0a3526; }
+  .bg-red-50 { background-color: #2d0d0f; }
+  .bg-sky-50 { background-color: #082333; }
+  .text-amber-700, .text-amber-800 { color: #fcd34d; }
+  .text-emerald-700, .text-emerald-800 { color: #6ee7b7; }
+  .text-red-600, .text-red-700 { color: #fca5a5; }
+  .text-sky-700 { color: #7dd3fc; }
+
+  /* hover */
+  .hover\:bg-slate-50:hover, .hover\:bg-slate-100:hover { background-color: #26262e; }
+  .hover\:bg-brand-50:hover, .hover\:bg-brand-100:hover { background-color: #2a1d4f; }
+
+  /* form fields */
+  input, select, textarea {
+    background-color: #0f0f13;
+    color: #f8fafc;
+    border-color: #2e2e38;
+  }
+
+  input::placeholder { color: #6b7280; }
+}
+
+/* Light Mode App Pages */
+:root:not(.dark) main {
+  .bg-slate-900 {
+    background-color: #6d2fdc;
+    border-color: #6d2fdc;
+  }
+
+  .text-slate-400 { color: #64748b; }
+}
+
+
+:root:not(.dark) main .border-brand-100:not(:hover) {
+  border-color: #cdc3f4;
+}
+
+:root:not(.dark) main .border-slate-200:not(:hover) {
+  border-color: #cbd5e1;
+}
+
+/* Dashboard card colors */
+.play-card { background: #ffffff; border: 1px solid #ddd6f7; }
+.play-hint { background: #f4f2fd; border: 1px solid #ddd6f7; }
+.play-create { background: #6d2fdc; color: #ffffff; }
+.play-join { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
+.play-chip { background: #ffffff; color: #334155; border: 1px solid #dbe1ea; }
+.play-chip:hover { border-color: #a78bfa; }
+.play-chip[aria-pressed="true"] { background: #ede9fe; color: #5b21b6; border-color: #8450e8; }
+
+.dark .play-card { background: #0e0d14; border-color: #24212f; }
+.dark .play-hint { background: #141121; border-color: #2a2440; }
+.dark .play-create { background: #7c4ddb; }
+.dark .play-join { background: #171a2e; color: #c7d2fe; border-color: #343b66; }
+.dark .play-chip { background: #0e0d14; color: #cbd5e1; border-color: #282532; }
+.dark .play-chip:hover { border-color: #6d5aa8; }
+.dark .play-chip[aria-pressed="true"] { background: #251c41; color: #ede9fe; border-color: #8b6ad9; }
+
+
+@media (min-width: 40rem) {
+  .dark main:not(:has(.home-page)) {
+    .sm\:bg-white { background-color: #0f0f13; }
+    .sm\:border-slate-200 { border-color: #2e2e38; }
+    .sm\:border-brand-100 { border-color: #3b2a66; }
+  }
+}
+
+/* softer line under the header */
+.dark header .border-slate-100,
+.dark header .border-slate-200 {
+  border-color: #1f1f23;
+}
+
+/* Smaller screen Menu Design */
+.menu-list > * + * {
+  border-top: 1px solid #e2e8f0;
+}
+
+.dark .menu-list > * + * {
+  border-top-color: #2e2e38;
+}
+
+header .menu-list .menu-item {
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s, color 0.15s;
+}
+
+/* hover: purple in light, white in dark */
+@media (hover: hover) {
+  header .menu-list .menu-item:hover {
+    background-color: #6d2fdc;
+    color: #ffffff;
+    transform: scale(1.02);
+    box-shadow: 0 6px 16px rgb(0 0 0 / 0.18);
+  }
+
+  .dark header .menu-list .menu-item:hover {
+    background-color: #ffffff;
+    color: #6d2fdc;
+  }
+}
+
+/* press, for touchscreens */
+header .menu-list .menu-item:active {
+  background-color: #6d2fdc;
+  color: #ffffff;
+}
+
+.dark header .menu-list .menu-item:active {
+  background-color: #ffffff;
+  color: #6d2fdc;
+}
+
+/* current page stays purple (keep these last) */
+header .menu-list .menu-item[aria-current],
+.dark header .menu-list .menu-item[aria-current] {
+  background-color: #6d2fdc;
+  color: #ffffff;
+}
+
+/* Dark Mode Login, SignUp */
+.dark #root main:has(#email):has(#password) {
+  background: #000000;
+
+  /* page background and card */
+  > *,
+  > * > *,
+  .bg-white,
+  .bg-slate-50 {
+    background-color: #000000;
+    background-image: none;
+  }
+
+  /* text fields */
+  input:not([type="checkbox"]) {
+    background-color: #000000;
+    color: #f8fafc;
+    border-color: #2e2e38;
+  }
+}
+
+/* Login, SignUp spacing */
+#root main:has(#email):has(#password) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100dvh - 65px); 
+  padding: 1.5rem 0.75rem;       
+
+  > * {
+    flex: none;
+    width: 100%;
+    min-height: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
 }

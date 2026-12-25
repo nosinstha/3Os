@@ -6,6 +6,8 @@ yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*
 
+postman/
+
 node_modules/
 .env
 dist/

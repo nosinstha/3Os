@@ -2,6 +2,9 @@ export function errorHandler(err, req, res, next) {
   if (err.type === "entity.parse.failed") {
     return res.status(400).json({ message: "Invalid JSON in request body" });
   }
+  if (err.name === "MulterError") {
+    return res.status(400).json({ message: "Image must be 2 MB or smaller, one file only" });
+  }
   if (err.code === "23505") {
     return res.status(409).json({ message: "Record already exists" });
   }

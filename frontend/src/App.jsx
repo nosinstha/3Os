@@ -7,7 +7,7 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
 import VerifyEmail from "./pages/VerifyEmail";
-import Dashboard from "./pages/Dashboard";
+import Dashboard from "./pages/Profile";
 import Play from "./pages/Play";
 import Lobby from "./pages/Lobby";
 import JoinRoom from "./pages/JoinRoom";

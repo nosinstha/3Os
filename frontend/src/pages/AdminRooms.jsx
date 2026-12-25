@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import {
   Gamepad2,
   Hourglass,
-  RefreshCw,
   Search,
   Users,
   DoorOpen,
@@ -17,17 +16,21 @@ import { closeRoom, getAdminOverview } from "../api/rooms";
 
 const CLOSE_COOLDOWN_MS = 15000;
 
-function StatCard({ label, value, hint, icon: Icon, tone }) {
+function StatCard({ label, short, value, icon: Icon, tone }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="flex items-start justify-between">
-        <p className="text-sm font-medium text-slate-600">{label}</p>
-        <span className={`flex h-10 w-10 items-center justify-center rounded-lg ${tone}`}>
-          <Icon className="h-5 w-5" />
-        </span>
-      </div>
-      <p className="mt-2 text-3xl font-bold text-slate-900">{value}</p>
-      <p className="mt-1 text-xs font-semibold text-slate-500">{hint}</p>
+    <div className="grid grid-cols-[1fr_auto] items-center rounded-2xl border border-slate-200 bg-white p-4 shadow-sm max-sm:flex max-sm:flex-col-reverse max-sm:rounded-none max-sm:border-y-0 max-sm:border-l-0 max-sm:last:border-r-0 max-sm:bg-transparent! max-sm:p-0 max-sm:shadow-none sm:items-start sm:p-5">
+      <p className="col-start-1 row-start-2 text-xs font-medium text-slate-500 sm:row-start-1 sm:text-sm sm:text-slate-600">
+        <span className="sm:hidden">{short}</span>
+        <span className="hidden sm:inline">{label}</span>
+      </p>
+      <span
+        className={`max-sm:hidden! col-start-2 row-span-2 row-start-1 flex h-10 w-10 items-center justify-center rounded-xl sm:row-span-1 sm:rounded-lg ${tone}`}
+      >
+        <Icon className="h-5 w-5" />
+      </span>
+      <p className="col-start-1 row-start-1 text-2xl font-bold text-slate-900 sm:row-start-2 sm:mt-2 sm:text-3xl">
+        {value}
+      </p>
     </div>
   );
 }
@@ -135,58 +138,58 @@ export default function AdminRooms() {
   }
 
   return (
-    <Container className="py-8 sm:py-10">
+    <Container className="py-8 sm:py-10 max-sm:px-8! max-sm:pt-10! max-sm:pb-16!">
       <div className="flex flex-col gap-6">
-        <h1 className="text-3xl font-extrabold text-slate-900">Game Rooms</h1>
+        <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Game Rooms</h1>
 
         <Alert>{error}</Alert>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-4 divide-x divide-slate-200 rounded-lg border border-slate-200 py-3 sm:grid-cols-2 sm:gap-4 sm:divide-x-0 sm:border-0 sm:py-0 lg:grid-cols-4">
           <StatCard
             label="Active Rooms"
+            short="Rooms"
             value={stats?.activeRooms ?? "-"}
-            hint="Not closed"
             icon={DoorOpen}
             tone="bg-brand-50 text-brand-700"
           />
           <StatCard
             label="Players Online"
+            short="Players"
             value={stats?.playersOnline ?? "-"}
-            hint="Inside rooms"
             icon={Users}
             tone="bg-sky-50 text-sky-700"
           />
           <StatCard
             label="Games In Progress"
+            short="Live"
             value={stats?.inGame ?? "-"}
-            hint="● in-match"
             icon={Gamepad2}
             tone="bg-emerald-50 text-emerald-700"
           />
           <StatCard
             label="Waiting Rooms"
+            short="Waiting"
             value={stats?.waiting ?? "-"}
-            hint="● Awaiting participants"
             icon={Hourglass}
             tone="bg-amber-50 text-amber-700"
           />
         </div>
 
-        <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm lg:flex-row lg:items-center">
-          <div className="relative flex-1">
+        <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-col sm:gap-3 sm:rounded-2xl sm:border sm:border-slate-200 sm:bg-white sm:p-3 sm:shadow-sm lg:flex-row lg:items-center">
+          <div className="relative col-span-2 flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Search room name or room code..."
-              className="min-h-11 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-3 text-sm outline-none focus:border-brand-600"
+              placeholder="Search rooms..."
+              className="h-9 w-full rounded-lg sm:h-11 border border-slate-200 bg-white pl-10 pr-3 text-xs outline-none sm:text-sm focus:border-brand-600"
             />
           </div>
 
           <select
             value={status}
             onChange={(e) => setStatus(e.target.value)}
-            className="min-h-11 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700"
+            className="h-9 rounded-lg border border-slate-200 bg-white px-2 text-xs font-medium text-slate-700 sm:h-11 sm:px-3 sm:text-sm sm:font-semibold"
           >
             <option value="">All Statuses</option>
             <option value="waiting">Waiting</option>
@@ -196,36 +199,24 @@ export default function AdminRooms() {
           <select
             value={visibility}
             onChange={(e) => setVisibility(e.target.value)}
-            className="min-h-11 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700"
+            className="h-9 rounded-lg border border-slate-200 bg-white px-2 text-xs font-medium text-slate-700 sm:h-11 sm:px-3 sm:text-sm sm:font-semibold"
           >
             <option value="">All Visibility</option>
             <option value="public">Public</option>
             <option value="private">Private</option>
           </select>
 
-          <p className="rounded-lg bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-600">
-            Showing {rooms.length} of {stats?.activeRooms ?? 0} active sessions
-          </p>
-
-          <button
-            type="button"
-            onClick={load}
-            aria-label="Refresh"
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50"
-          >
-            <RefreshCw className="h-4 w-4" />
-          </button>
         </div>
 
         {loading && <p className="text-slate-600">Loading rooms...</p>}
 
         {!loading && rooms.length === 0 && (
-          <p className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600">
+          <p className="rounded-2xl border border-dashed border-slate-300 bg-white p-4 sm:p-8 text-center text-slate-600">
             No rooms match these filters.
           </p>
         )}
 
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
           {rooms.map((room) => {
             const cooldown = getCooldown(room, now);
             const closeDisabled =
@@ -234,11 +225,11 @@ export default function AdminRooms() {
             return (
               <div
                 key={room.id}
-                className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm max-sm:rounded-none max-sm:border-x-0 max-sm:border-t-0 max-sm:bg-transparent! max-sm:px-0 max-sm:py-6 max-sm:shadow-none max-sm:last:border-b-0 sm:gap-4 sm:p-5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h2 className="truncate text-lg font-bold text-slate-900">
+                    <h2 className="truncate text-base sm:text-lg font-bold text-slate-900">
                       {room.name}
                     </h2>
                     <p className="font-mono text-sm font-semibold text-brand-700">
@@ -248,43 +239,13 @@ export default function AdminRooms() {
                   <StatusBadge status={room.status} />
                 </div>
 
-                <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-sm">
-                  <span className="text-xs font-bold uppercase text-slate-500">
-                    Players capacity
-                  </span>
-                  <span className="font-bold text-slate-900">
-                    {room.playerCount} / {room.maxPlayers}
-                    {room.playerCount >= room.maxPlayers ? " (Full)" : ""}
-                  </span>
-                </div>
+                <p className="text-sm text-slate-500">
+                  {room.playerCount}/{room.maxPlayers} players •{" "}
+                  {room.imposters} imposter{room.imposters > 1 ? "s" : ""} •{" "}
+                    {room.isPublic ? "Public" : "Private"}
+                </p>
 
-                <div className="grid grid-cols-2 gap-3 text-sm">
-                  <div
-                    className={`rounded-lg border p-3 ${
-                      room.imposters > 1
-                        ? "border-red-200 bg-red-50"
-                        : "border-slate-200 bg-slate-50"
-                    }`}
-                  >
-                    <p className="text-xs font-bold uppercase text-slate-500">
-                      Threat
-                    </p>
-                    <p className="font-semibold text-red-700">
-                      {room.imposters} Imposter{room.imposters > 1 ? "s" : ""}
-                    </p>
-                  </div>
-
-                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                    <p className="text-xs font-bold uppercase text-slate-500">
-                      Visibility
-                    </p>
-                    <p className="font-semibold text-slate-800">
-                      {room.isPublic ? "Public" : "Private"}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between">
+                <div className="hidden items-center justify-between sm:flex">
                   <div className="flex items-center gap-2">
                     <PlayerAvatar
                       name={room.hostName}
@@ -325,18 +286,13 @@ export default function AdminRooms() {
                   </div>
                 )}
 
-                {!cooldown.hasSuspension && (
-                  <p className="text-xs font-medium text-slate-500">
-                    Send a suspension notice before closing this room.
-                  </p>
-                )}
-
-                <div className="grid grid-cols-2 gap-3">
+                <div className="flex gap-2 sm:grid sm:grid-cols-2 sm:gap-3">
                   <Button
                     as={Link}
                     to={`/admin/rooms/${room.code}`}
                     variant="neutral"
                     size="sm"
+                    className="max-sm:min-h-10! max-sm:flex-1 max-sm:text-xs!"
                   >
                     Inspect
                   </Button>
@@ -347,6 +303,14 @@ export default function AdminRooms() {
                     size="sm"
                     onClick={() => handleClose(room)}
                     disabled={closeDisabled}
+                    title={
+                      cooldown.hasSuspension
+                        ? undefined
+                        : "Send a suspension notice first"
+                    }
+                    className={`max-sm:min-h-10! max-sm:flex-1 max-sm:text-xs! ${
+                      cooldown.hasSuspension ? "" : "max-sm:hidden!"
+                    }`}
                   >
                     {closingRoom === room.id
                       ? "Closing..."

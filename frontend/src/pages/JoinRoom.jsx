@@ -19,22 +19,28 @@ export default function JoinRoom() {
   }, [code, navigate]);
 
   return (
-    <Container className="py-10">
-      <Card className="mx-auto max-w-lg text-center">
+    <Container className="py-5 sm:py-10 max-sm:px-8! max-sm:pt-10! max-sm:pb-16!">
+      <Card className="mx-auto max-w-lg text-center font-sans">
         {error ? (
           <>
-            <h1 className="text-xl font-bold text-slate-900">
+            <h1 className="text-lg sm:text-[22px] font-semibold tracking-tight text-slate-900">
               Could not join room
             </h1>
             <div className="mt-3">
               <Alert>{error}</Alert>
             </div>
-            <Button as={Link} to="/play" className="mt-5">
+            <Button
+              as={Link}
+              to="/play"
+              className="mt-5 !rounded-lg !text-sm !font-semibold !tracking-normal"
+            >
               Back to Play
             </Button>
           </>
         ) : (
-          <p className="text-slate-600">Joining room {code.toUpperCase()}...</p>
+          <p className="text-[15px] font-normal tracking-normal text-slate-600">
+            Joining room {code.toUpperCase()}...
+          </p>
         )}
       </Card>
     </Container>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Gamepad2, X } from "lucide-react";
+import { Gamepad2, Globe, Lock, X } from "lucide-react";
 import Alert from "../ui/Alert";
 import Button from "../ui/Button";
 import Input from "../ui/Input";
@@ -8,20 +8,22 @@ import { useAuth } from "../../hooks/useAuth";
 import { createRoom, updateRoom } from "../../api/rooms";
 import { CATEGORIES, DIFFICULTIES } from "./RoomParts";
 
+// selectable pill button
 function Choice({ active, onClick, children, tone = "brand" }) {
   const activeStyle =
     tone === "danger"
       ? "border-red-300 bg-red-50 text-red-700"
-      : "border-brand-300 bg-brand-50 text-brand-700";
+      : "border-brand-500 bg-brand-50 text-brand-700";
 
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex min-h-9 items-center rounded-full border px-4 text-sm font-medium transition-colors ${
+      aria-pressed={active}
+      className={`inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-medium transition active:scale-95 ${
         active
           ? activeStyle
-          : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
+          : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
       }`}
     >
       {children}
@@ -42,10 +44,7 @@ function Field({ label, htmlFor, children }) {
   return (
     <div className="flex flex-col gap-2">
       {htmlFor ? (
-        <label
-          htmlFor={htmlFor}
-          className="text-sm font-medium text-slate-600"
-        >
+        <label htmlFor={htmlFor} className="text-sm font-medium text-slate-600">
           {label}
         </label>
       ) : (
@@ -56,17 +55,12 @@ function Field({ label, htmlFor, children }) {
   );
 }
 
-export default function RoomFormModal({
-  mode,
-  room,
-  playerCount = 1,
-  onClose,
-  onSaved,
-}) {
+export default function RoomFormModal({ mode, room, playerCount = 1, onClose, onSaved }) {
   const { user } = useAuth();
   const navigate = useNavigate();
   const editing = mode === "edit";
 
+  // start with the room's values when editing, or defaults when creating
   const [form, setForm] = useState(() =>
     editing
       ? {
@@ -146,8 +140,9 @@ export default function RoomFormModal({
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="flex max-h-[calc(100dvh-2rem)] w-full max-w-lg flex-col overflow-hidden rounded-3xl bg-white shadow-2xl sm:max-h-[calc(100dvh-3rem)]"
+        className="flex max-h-[calc(100dvh-2rem)] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-brand-100 bg-white shadow-2xl sm:max-h-[calc(100dvh-3rem)]"
       >
+        {/* header */}
         <div className="flex shrink-0 items-center justify-between gap-4 px-6 pb-4 pt-6">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">
@@ -157,21 +152,20 @@ export default function RoomFormModal({
               <h2 className="text-lg font-semibold text-slate-900">
                 {editing ? "Edit room" : "Create room"}
               </h2>
-              <p className="text-sm text-slate-500">
-                Set the rules, players, and topics.
-              </p>
+              <p className="text-sm text-slate-500">Set the rules, players, and topics.</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"
+            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
+        {/* scrollable settings */}
         <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto border-t border-slate-100 px-6 py-6">
           <Alert>{error}</Alert>
 
@@ -186,17 +180,11 @@ export default function RoomFormModal({
 
             <Field label="Privacy">
               <div className="flex flex-wrap gap-2">
-                <Choice
-                  active={!form.isPublic}
-                  onClick={() => set("isPublic", false)}
-                >
-                  🔒 Private
+                <Choice active={!form.isPublic} onClick={() => set("isPublic", false)}>
+                  <Lock className="h-4 w-4" /> Private
                 </Choice>
-                <Choice
-                  active={form.isPublic}
-                  onClick={() => set("isPublic", true)}
-                >
-                  🌐 Public
+                <Choice active={form.isPublic} onClick={() => set("isPublic", true)}>
+                  <Globe className="h-4 w-4" /> Public
                 </Choice>
               </div>
               <p className="text-xs text-slate-400">
@@ -211,11 +199,7 @@ export default function RoomFormModal({
             <Field label="Rounds">
               <div className="flex flex-wrap gap-2">
                 {[3, 5, 7].map((n) => (
-                  <Choice
-                    key={n}
-                    active={form.totalRounds === n}
-                    onClick={() => set("totalRounds", n)}
-                  >
+                  <Choice key={n} active={form.totalRounds === n} onClick={() => set("totalRounds", n)}>
                     {n} rounds
                   </Choice>
                 ))}
@@ -224,18 +208,10 @@ export default function RoomFormModal({
 
             <Field label="Imposters">
               <div className="flex flex-wrap gap-2">
-                <Choice
-                  tone="danger"
-                  active={form.imposters === 1}
-                  onClick={() => set("imposters", 1)}
-                >
+                <Choice tone="danger" active={form.imposters === 1} onClick={() => set("imposters", 1)}>
                   1 · Classic
                 </Choice>
-                <Choice
-                  tone="danger"
-                  active={form.imposters === 2}
-                  onClick={() => set("imposters", 2)}
-                >
+                <Choice tone="danger" active={form.imposters === 2} onClick={() => set("imposters", 2)}>
                   2 · Double agent
                 </Choice>
               </div>
@@ -246,7 +222,7 @@ export default function RoomFormModal({
                 id="max-players"
                 value={form.maxPlayers}
                 onChange={(e) => set("maxPlayers", Number(e.target.value))}
-                className="min-h-10 w-40 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none focus:border-brand-400"
+                className="min-h-10 w-40 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 outline-none focus:border-brand-500"
               >
                 {playerOptions.map((n) => (
                   <option key={n} value={n}>
@@ -266,7 +242,7 @@ export default function RoomFormModal({
                     active={form.categories.includes(category.key)}
                     onClick={() => toggleCategory(category.key)}
                   >
-                    {category.emoji} {category.label}
+                    <category.icon className="h-4 w-4" /> {category.label}
                   </Choice>
                 ))}
               </div>
@@ -275,11 +251,7 @@ export default function RoomFormModal({
             <Field label="Clue difficulty">
               <div className="flex flex-wrap gap-2">
                 {DIFFICULTIES.map((d) => (
-                  <Choice
-                    key={d.key}
-                    active={form.difficulty === d.key}
-                    onClick={() => set("difficulty", d.key)}
-                  >
+                  <Choice key={d.key} active={form.difficulty === d.key} onClick={() => set("difficulty", d.key)}>
                     {d.label}
                   </Choice>
                 ))}
@@ -288,6 +260,7 @@ export default function RoomFormModal({
           </Section>
         </div>
 
+        {/* footer */}
         <div className="flex shrink-0 flex-col gap-3 border-t border-slate-100 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-slate-500">
             {form.maxPlayers} players · {form.imposters} imposter
@@ -296,20 +269,11 @@ export default function RoomFormModal({
             {form.categories.length === 1 ? "" : "s"}
           </p>
           <div className="flex gap-3">
-            <Button
-              type="button"
-              variant="neutral"
-              onClick={onClose}
-              disabled={saving}
-            >
+            <Button type="button" variant="neutral" onClick={onClose} disabled={saving}>
               Cancel
             </Button>
             <Button type="submit" disabled={saving}>
-              {saving
-                ? "Saving..."
-                : editing
-                  ? "Save changes"
-                  : "Create room"}
+              {saving ? "Saving..." : editing ? "Save changes" : "Create room"}
             </Button>
           </div>
         </div>

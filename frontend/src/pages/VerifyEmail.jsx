@@ -116,7 +116,7 @@ export default function VerifyEmail() {
           maxLength={6}
           value={code}
           onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
-          className="text-center font-mono text-xl tracking-widest"
+          className="text-center font-mono text-base sm:text-xl tracking-widest"
           error={errors.code}
         />
         <Button type="submit" className="w-full" disabled={submitting}>

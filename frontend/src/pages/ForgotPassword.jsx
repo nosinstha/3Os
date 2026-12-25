@@ -172,7 +172,7 @@ export default function ForgotPassword() {
             maxLength={6}
             value={form.code}
             onChange={handleChange}
-            className="text-center font-mono text-xl tracking-widest"
+            className="text-center font-mono text-base sm:text-xl tracking-widest"
             error={errors.code}
           />
           <PasswordInput

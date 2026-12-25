@@ -40,7 +40,7 @@ export default function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, login, googleLogin, register, logout }}
+      value={{ user, setUser, loading, login, googleLogin, register, logout }}
     >
       {children}
     </AuthContext.Provider>

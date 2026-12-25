@@ -25,9 +25,9 @@ export function validateRegister({ name, email, password, confirmPassword }) {
     errors.password = "Password must be at least 8 characters";
   } else if (password.length > 72) {
     errors.password = "Password must be at most 72 characters";
-    if (confirmPassword !== password) {
-      errors.confirmPassword = "Passwords do not match";
-    }
+  }
+  if (confirmPassword !== password) {
+    errors.confirmPassword = "Passwords do not match";
   }
   return errors;
 }

@@ -9,6 +9,7 @@ import { UPLOAD_ROOT } from "./src/config/paths.js";
 import authRoutes from "./src/routes/authRoutes.js";
 import roomRoutes from "./src/routes/roomRoutes.js";
 import profileRoutes from "./src/routes/profileRoutes.js";
+import wordRoutes from "./src/routes/wordRoutes.js";
 
 const app = express();
 const PORT = 5000;
@@ -34,6 +35,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/rooms", roomRoutes);
 app.use("/api/profile", profileRoutes);
+app.use("/api/words", wordRoutes);
 
 app.get("/api/about", (req, res) => {
   res.json({

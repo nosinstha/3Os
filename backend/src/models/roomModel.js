@@ -12,7 +12,7 @@ function generateCode() {
   return code;
 }
 
-const ROOM_SELECT = `
+export const ROOM_SELECT = `
   SELECT
     r.id,
     r.code,
@@ -149,10 +149,7 @@ export async function createRoom(hostId, d) {
 }
 
 export async function findRoomByCode(code) {
-  const result = await pool.query(
-    `${ROOM_SELECT} WHERE r.code = $1`,
-    [code],
-  );
+  const result = await pool.query(`${ROOM_SELECT} WHERE r.code = $1`, [code]);
 
   return result.rows[0];
 }
@@ -169,59 +166,6 @@ export async function listPublicRooms(category) {
   );
 
   return result.rows;
-}
-
-export async function listAdminRooms({ q, status, visibility }) {
-  const where = ["r.status <> 'closed'"];
-  const params = [];
-
-  if (q) {
-    params.push(`%${q}%`);
-    where.push(
-      `(r.name ILIKE $${params.length} OR r.code ILIKE $${params.length})`,
-    );
-  }
-
-  if (status === "waiting" || status === "in_game") {
-    params.push(status);
-    where.push(`r.status = $${params.length}`);
-  }
-
-  if (visibility === "public") {
-    where.push("r.is_public = TRUE");
-  }
-
-  if (visibility === "private") {
-    where.push("r.is_public = FALSE");
-  }
-
-  const result = await pool.query(
-    `${ROOM_SELECT}
-     WHERE ${where.join(" AND ")}
-     ORDER BY r.created_at DESC
-     LIMIT 100`,
-    params,
-  );
-
-  return result.rows;
-}
-
-export async function getRoomStats() {
-  const result = await pool.query(`
-    SELECT
-      COUNT(*) FILTER (WHERE status <> 'closed')::int AS active_rooms,
-      COUNT(*) FILTER (WHERE status = 'in_game')::int AS in_game,
-      COUNT(*) FILTER (WHERE status = 'waiting')::int AS waiting,
-      (
-        SELECT COUNT(*)::int
-        FROM room_players rp
-        JOIN rooms r2 ON r2.id = rp.room_id
-        WHERE r2.status <> 'closed'
-      ) AS players_online
-    FROM rooms
-  `);
-
-  return result.rows[0];
 }
 
 export async function getPlayers(roomId) {
@@ -291,7 +235,12 @@ export async function addPlayer(roomId, userId) {
         [roomId],
       );
 
-      if (count.rows[0].n >= room.max_players) {
+      const mine = await client.query(
+        "SELECT 1 FROM room_players WHERE room_id = $1 AND user_id = $2",
+        [roomId, userId],
+      );
+
+      if (mine.rowCount === 0 && count.rows[0].n >= room.max_players) {
         outcome = "full";
       } else {
         await client.query(
@@ -346,10 +295,7 @@ export async function updateRoom(id, d) {
 }
 
 export async function setRoomStatus(id, status) {
-  await pool.query(
-    "UPDATE rooms SET status = $2 WHERE id = $1",
-    [id, status],
-  );
+  await pool.query("UPDATE rooms SET status = $2 WHERE id = $1", [id, status]);
 }
 
 export async function addMessage(roomId, userId, body, preset = null) {
@@ -402,18 +348,4 @@ export async function listMessages(roomId, afterId) {
   );
 
   return result.rows;
-}
-
-export async function getLatestSuspension(roomId) {
-  const result = await pool.query(
-    `SELECT id, created_at
-     FROM room_messages
-     WHERE room_id = $1
-       AND preset = 'suspension'
-     ORDER BY id DESC
-     LIMIT 1`,
-    [roomId],
-  );
-
-  return result.rows[0] ?? null;
 }

@@ -15,7 +15,6 @@ import {
 import { useAuth } from "../hooks/useAuth";
 import { closeRoom, getRoom, leaveRoom, startRoom } from "../api/rooms";
 
-const MIN_PLAYERS = 4;
 const COOLDOWN_SEC = 15;
 
 // shared button style: small on phones, lifts on hover, presses on tap
@@ -152,6 +151,7 @@ export default function Lobby() {
     return messageCard("Room closed", `${room.name} (${room.code}) has been closed.`);
   }
 
+  const MIN_PLAYERS = room.imposters === 2 ? 6 : 4;
   const slots = Math.max(room.maxPlayers - players.length, 0);
   const ready = players.length >= MIN_PLAYERS;
   const needed = MIN_PLAYERS - players.length;

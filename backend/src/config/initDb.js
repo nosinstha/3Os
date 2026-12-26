@@ -4,6 +4,7 @@ import { createUsersTable, findByEmail } from "../models/userModel.js";
 import { createAuthTokensTable } from "../models/tokenModel.js";
 import { createRoomTables } from "../models/roomModel.js";
 import { adminUser } from "../data/userData.js";
+import { createWordsTable } from "../models/wordModel.js";
 
 async function ensureAdmin() {
   const hash = await bcrypt.hash(adminUser.password, 10);
@@ -33,4 +34,5 @@ export async function initDb() {
   await createAuthTokensTable();
   await createRoomTables();
   await ensureAdmin();
+  await createWordsTable();
 }

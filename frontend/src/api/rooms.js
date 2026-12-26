@@ -1,62 +1,21 @@
 import { api } from "./client";
 
-export function listPublicRooms(category) {
-  const query = category ? `?category=${encodeURIComponent(category)}` : "";
-  return api(`/rooms${query}`);
-}
+const room = (code) => `/rooms/${encodeURIComponent(code)}`;
 
-export function getMyRoom() {
-  return api("/rooms/mine");
-}
-
-export function createRoom(data) {
-  return api("/rooms", { method: "POST", body: data });
-}
-
-export function joinRoom(code) {
-  return api("/rooms/join", { method: "POST", body: { code } });
-}
-
-export function getRoom(code) {
-  return api(`/rooms/${code}`);
-}
-
-export function updateRoom(code, data) {
-  return api(`/rooms/${code}`, { method: "PATCH", body: data });
-}
-
-export function leaveRoom(code) {
-  return api(`/rooms/${code}/leave`, { method: "POST" });
-}
-
-export function startRoom(code) {
-  return api(`/rooms/${code}/start`, { method: "POST" });
-}
-
-export function closeRoom(code) {
-  return api(`/rooms/${code}/close`, { method: "POST" });
-}
-
-export function getMessages(code, after = 0) {
-  return api(`/rooms/${code}/messages?after=${after}`);
-}
-
-export function sendMessage(code, text, preset = null) {
-  return api(`/rooms/${code}/messages`, {
-    method: "POST",
-    body: {
-      body: text,
-      preset,
-    },
-  });
-}
-
-export function getAdminOverview({ q, status, visibility }) {
-  const params = new URLSearchParams();
-
-  if (q) params.set("q", q);
-  if (status) params.set("status", status);
-  if (visibility) params.set("visibility", visibility);
-
-  return api(`/rooms/admin/overview?${params.toString()}`);
-}
+export const listPublicRooms = (category) =>
+  api(category ? `/rooms?category=${category}` : "/rooms");
+export const getMyRoom = () => api("/rooms/mine");
+export const getAdminOverview = (filters = {}) =>
+  api(`/rooms/admin/overview?${new URLSearchParams(filters)}`);
+export const createRoom = (body) => api("/rooms", { method: "POST", body });
+export const joinRoom = (code) =>
+  api("/rooms/join", { method: "POST", body: { code } });
+export const getRoom = (code) => api(room(code));
+export const updateRoom = (code, body) => api(room(code), { method: "PATCH", body });
+export const leaveRoom = (code) => api(`${room(code)}/leave`, { method: "POST" });
+export const startRoom = (code) => api(`${room(code)}/start`, { method: "POST" });
+export const closeRoom = (code) => api(`${room(code)}/close`, { method: "POST" });
+export const getMessages = (code, after = 0) =>
+  api(`${room(code)}/messages?after=${after}`);
+export const sendMessage = (code, body, preset) =>
+  api(`${room(code)}/messages`, { method: "POST", body: { body, preset } });

@@ -16,7 +16,7 @@ const guestLinks = [
 const playerLinks = [
   { label: "Play", to: "/play" },
   { label: "Friends", to: "/friends" },
-  { label: "Profile", to: "/dashboard" },
+  { label: "Profile", to: "/profile" },
 ];
 
 const adminLinks = [
@@ -63,14 +63,14 @@ function AdminHeader({ user, pathname, onLogout }) {
               <p className="text-xs text-slate-500">Super User</p>
             </div>
 
-            <Link to="/admin/rooms" aria-label="Home" title={user.full_name}>
+            <div title={user.full_name}>
               <Avatar
                 value={user.avatar_url}
                 name={user.full_name}
                 size="h-10 w-10"
                 text="text-base"
               />
-            </Link>
+            </div>
           </div>
         </Container>
       </div>
@@ -128,10 +128,7 @@ export default function Navbar() {
       const passed = ["how", "rules"].filter((id) => {
         const el = document.getElementById(id);
 
-        return (
-          el &&
-          el.getBoundingClientRect().top < window.innerHeight * 0.4
-        );
+        return el && el.getBoundingClientRect().top < window.innerHeight * 0.4;
       });
 
       setSection(passed.at(-1) ?? "home");
@@ -145,9 +142,7 @@ export default function Navbar() {
   }, [pathname]);
 
   const current = (link) =>
-    pathname === "/" && link.href === `/#${section}`
-      ? "true"
-      : undefined;
+    pathname === "/" && link.href === `/#${section}` ? "true" : undefined;
 
   function closeMenu() {
     setOpen(false);
@@ -161,11 +156,7 @@ export default function Navbar() {
 
   if (user?.role === "admin") {
     return (
-      <AdminHeader
-        user={user}
-        pathname={pathname}
-        onLogout={handleLogout}
-      />
+      <AdminHeader user={user} pathname={pathname} onLogout={handleLogout} />
     );
   }
 
@@ -195,11 +186,7 @@ export default function Navbar() {
         {user ? (
           <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-2 md:flex">
             {playerLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className={pillClass(link)}
-              >
+              <Link key={link.to} to={link.to} className={pillClass(link)}>
                 {link.label}
               </Link>
             ))}
@@ -234,14 +221,14 @@ export default function Navbar() {
                 <LogOut className="h-5 w-5" />
               </button>
 
-              <Link to={homePath} aria-label="Home" title={user.full_name}>
+              <div title={user.full_name}>
                 <Avatar
                   value={user.avatar_url}
                   name={user.full_name}
                   size="h-10 w-10"
                   text="text-base"
                 />
-              </Link>
+              </div>
             </>
           ) : (
             <>
